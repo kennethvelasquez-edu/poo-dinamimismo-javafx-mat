@@ -10,7 +10,7 @@ import com.kennethvelasq.model.Estudiante;
 import com.kennethvelasq.model.Maestro;
 
 
-import com.kennethvelasquez.view.RegistroView;
+import com.kennethvelasq.view.RegistroView;
 import javafx.collections.FXCollections;
 public class RegistroController {
     private final RegistroView registroView;

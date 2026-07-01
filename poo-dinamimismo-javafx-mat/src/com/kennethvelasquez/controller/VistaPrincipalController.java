@@ -4,8 +4,8 @@
  */
 package com.kennethvelasquez.controller;
 
-import com.kennethvelasquez.view.VistaPrincipalView;
-import com.kennethvelasquez.view.RegistroView;
+import com.kennethvelasq.view.VistaPrincipalView;
+import com.kennethvelasq.view.RegistroView;
 
 public class VistaPrincipalController {
     private final VistaPrincipalView vistaPrincipalView;

@@ -4,7 +4,7 @@
  */
 package com.kennethvelasquez.controller;
 
-import com.kennethvelasquez.view.VistaPrincipalView;
+import com.kennethvelasq.view.VistaPrincipalView;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
