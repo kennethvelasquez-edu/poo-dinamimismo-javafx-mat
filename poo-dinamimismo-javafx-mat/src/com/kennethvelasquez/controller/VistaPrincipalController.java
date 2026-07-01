@@ -6,6 +6,7 @@ package com.kennethvelasquez.controller;
 
 import com.kennethvelasquez.view.VistaPrincipalView;
 import com.kennethvelasquez.view.RegistroView;
+import com.kennethvelasquez.view.ResumenView;
 
 public class VistaPrincipalController {
     private final VistaPrincipalView vistaPrincipalView;
@@ -26,6 +27,13 @@ public class VistaPrincipalController {
                     .getInstanciaRegistroView()
                     .getInstanciaPanel()
         );
+        
+        this.vistaPrincipalView.getTabResumen().setContent(
+            ResumenView
+                    .getInstanciaResumenView()
+                    .getInstanciaPanel()
+        );
+        
     }
     
 }

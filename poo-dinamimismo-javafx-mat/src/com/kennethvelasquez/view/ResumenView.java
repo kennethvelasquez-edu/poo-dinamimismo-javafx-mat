@@ -1,0 +1,53 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.kennethvelasquez.view;
+
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.layout.Pane;
+import com.kennethvelasquez.model.Persona;
+import javafx.scene.layout.VBox;
+
+public class ResumenView {
+    private static ResumenView instanciaResumenView;
+    private Pane instanciaPanel;
+    private TableView <Persona> tblPersonas;
+    private TableColumn <Persona, String> colNombres;
+    private TableColumn <Persona, String> colApellidos;
+    private VBox cajaVertical;
+    
+    //CONSTRUCTORES
+    public ResumenView(){
+        construirVista();
+    }
+    public void construirVista(){
+        instanciaPanel = new Pane();
+        
+        cajaVertical =  new VBox();
+        
+        tblPersonas = new TableView<>();
+        colNombres = new TableColumn<>("Nombres");
+        colApellidos = new TableColumn<>("Apellidos");
+        
+        tblPersonas.getColumns().add(colNombres);
+        tblPersonas.getColumns().add(colApellidos);
+        
+        cajaVertical.getChildren().add(tblPersonas);
+         
+        instanciaPanel.getChildren().add(cajaVertical);
+    }
+
+    public static ResumenView getInstanciaResumenView() {
+        if( instanciaResumenView == null)
+            instanciaResumenView = new ResumenView();
+        return instanciaResumenView;
+    }
+
+    public Pane getInstanciaPanel() {
+        return instanciaPanel;
+    }
+    
+    
+}
