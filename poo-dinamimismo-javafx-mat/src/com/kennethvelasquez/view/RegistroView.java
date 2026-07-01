@@ -6,7 +6,7 @@ package com.kennethvelasquez.view;
 
 import javafx.scene.layout.Pane;
 import javafx.scene.control.ComboBox;
-import com.kennethvelasquez.model.Persona;
+import com.kennethvelasq.model.Persona;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.GridPane;
