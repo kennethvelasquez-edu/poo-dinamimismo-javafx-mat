@@ -4,7 +4,7 @@
  */
 package com.kennethvelasquez.system;
 
-import com.kennethvelasq.controller.SceneManagerController;
+import com.kennethvelasquez.controller.SceneManagerController;
 import javafx.application.Application;
 import javafx.stage.Stage;
 

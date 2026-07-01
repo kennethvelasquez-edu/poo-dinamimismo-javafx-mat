@@ -2,15 +2,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.kennethvelasq.controller;
+package com.kennethvelasquez.controller;
 
 import java.util.ArrayList;
-import com.kennethvelasq.model.Persona;
-import com.kennethvelasq.model.Estudiante;
-import com.kennethvelasq.model.Maestro;
+import com.kennethvelasquez.model.Persona;
+import com.kennethvelasquez.model.Estudiante;
+import com.kennethvelasquez.model.Maestro;
 
 
-import com.kennethvelasq.view.RegistroView;
+import com.kennethvelasquez.view.RegistroView;
 import javafx.collections.FXCollections;
 public class RegistroController {
     private final RegistroView registroView;
