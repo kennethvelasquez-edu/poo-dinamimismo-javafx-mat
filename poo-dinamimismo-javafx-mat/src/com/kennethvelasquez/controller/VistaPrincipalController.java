@@ -1,4 +1,4 @@
-/*
+ /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
@@ -19,6 +19,7 @@ public class VistaPrincipalController {
     
     public void construirControladores(){
         new RegistroController( RegistroView.getInstanciaRegistroView() );
+        new ResumenController( ResumenView.getInstanciaResumenView() );
     }
     
     public void construirAcciones(){
@@ -27,7 +28,7 @@ public class VistaPrincipalController {
                     .getInstanciaRegistroView()
                     .getInstanciaPanel()
         );
-        
+     
         this.vistaPrincipalView.getTabResumen().setContent(
             ResumenView
                     .getInstanciaResumenView()

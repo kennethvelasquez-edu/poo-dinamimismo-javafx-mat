@@ -24,7 +24,7 @@ public class ResumenView {
     }
     public void construirVista(){
         instanciaPanel = new Pane();
-        
+        instanciaPanel.setPrefWidth(680);
         cajaVertical =  new VBox();
         
         tblPersonas = new TableView<>();
@@ -48,6 +48,31 @@ public class ResumenView {
     public Pane getInstanciaPanel() {
         return instanciaPanel;
     }
+
+    public TableColumn<Persona, String> getColNombres() {
+        return colNombres;
+    }
+
+    public void setColNombres(TableColumn<Persona, String> colNombres) {
+        this.colNombres = colNombres;
+    }
+
+    public TableColumn<Persona, String> getColApellidos() {
+        return colApellidos;
+    }
+
+    public void setColApellidos(TableColumn<Persona, String> colApellidos) {
+        this.colApellidos = colApellidos;
+    }
+
+    public TableView<Persona> getTblPersonas() {
+        return tblPersonas;
+    }
+
+    public void setTblPersonas(TableView<Persona> tblPersonas) {
+        this.tblPersonas = tblPersonas;
+    }
+    
     
     
 }

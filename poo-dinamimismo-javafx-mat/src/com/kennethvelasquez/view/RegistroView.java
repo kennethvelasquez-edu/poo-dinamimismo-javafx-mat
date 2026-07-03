@@ -58,7 +58,7 @@ public class RegistroView {
 
     public void construirVista() {
         instanciaPanel = new Pane();
-
+        instanciaPanel.setPrefWidth(680);
         cajaVertical = new VBox(10);
 
         lblTipoPersona = new Label("Seleccione el tipo de persona a registrar");
@@ -158,4 +158,166 @@ public class RegistroView {
     public Pane getInstanciaPanel() {
         return instanciaPanel;
     }
+
+    public Label getLblTipoPersona() {
+        return lblTipoPersona;
+    }
+
+    public void setLblTipoPersona(Label lblTipoPersona) {
+        this.lblTipoPersona = lblTipoPersona;
+    }
+
+    public GridPane getFormulario() {
+        return formulario;
+    }
+
+    public void setFormulario(GridPane formulario) {
+        this.formulario = formulario;
+    }
+
+    public Label getLblNombres() {
+        return lblNombres;
+    }
+
+    public void setLblNombres(Label lblNombres) {
+        this.lblNombres = lblNombres;
+    }
+
+    public Label getLblApellidos() {
+        return lblApellidos;
+    }
+
+    public void setLblApellidos(Label lblApellidos) {
+        this.lblApellidos = lblApellidos;
+    }
+
+    public TextField getTxtNombres() {
+        return txtNombres;
+    }
+
+    public void setTxtNombres(TextField txtNombres) {
+        this.txtNombres = txtNombres;
+    }
+
+    public TextField getTxtApellidos() {
+        return txtApellidos;
+    }
+
+    public void setTxtApellidos(TextField txtApellidos) {
+        this.txtApellidos = txtApellidos;
+    }
+
+    public Label getLblNumeroCarne() {
+        return lblNumeroCarne;
+    }
+
+    public void setLblNumeroCarne(Label lblNumeroCarne) {
+        this.lblNumeroCarne = lblNumeroCarne;
+    }
+
+    public Label getLblGradoEstudiante() {
+        return lblGradoEstudiante;
+    }
+
+    public void setLblGradoEstudiante(Label lblGradoEstudiante) {
+        this.lblGradoEstudiante = lblGradoEstudiante;
+    }
+
+    public Label getLblAprobado() {
+        return lblAprobado;
+    }
+
+    public void setLblAprobado(Label lblAprobado) {
+        this.lblAprobado = lblAprobado;
+    }
+
+    public TextField getTxtNumeroCarne() {
+        return txtNumeroCarne;
+    }
+
+    public void setTxtNumeroCarne(TextField txtNumeroCarne) {
+        this.txtNumeroCarne = txtNumeroCarne;
+    }
+
+    public TextField getTxtGradoEstudiante() {
+        return txtGradoEstudiante;
+    }
+
+    public void setTxtGradoEstudiante(TextField txtGradoEstudiante) {
+        this.txtGradoEstudiante = txtGradoEstudiante;
+    }
+
+    public CheckBox getCbAprobado() {
+        return cbAprobado;
+    }
+
+    public void setCbAprobado(CheckBox cbAprobado) {
+        this.cbAprobado = cbAprobado;
+    }
+
+    public Label getLblActivo() {
+        return lblActivo;
+    }
+
+    public void setLblActivo(Label lblActivo) {
+        this.lblActivo = lblActivo;
+    }
+
+    public Label getLblCurso() {
+        return lblCurso;
+    }
+
+    public void setLblCurso(Label lblCurso) {
+        this.lblCurso = lblCurso;
+    }
+
+    public Label getLblGradoMaestro() {
+        return lblGradoMaestro;
+    }
+
+    public void setLblGradoMaestro(Label lblGradoMaestro) {
+        this.lblGradoMaestro = lblGradoMaestro;
+    }
+
+    public RadioButton getRbActivo() {
+        return rbActivo;
+    }
+
+    public void setRbActivo(RadioButton rbActivo) {
+        this.rbActivo = rbActivo;
+    }
+
+    public TextField getTxtCurso() {
+        return txtCurso;
+    }
+
+    public void setTxtCurso(TextField txtCurso) {
+        this.txtCurso = txtCurso;
+    }
+
+    public TextField getTxtGradoMaestro() {
+        return txtGradoMaestro;
+    }
+
+    public void setTxtGradoMaestro(TextField txtGradoMaestro) {
+        this.txtGradoMaestro = txtGradoMaestro;
+    }
+
+    public Button getBtnGuardar() {
+        return btnGuardar;
+    }
+
+    public void setBtnGuardar(Button btnGuardar) {
+        this.btnGuardar = btnGuardar;
+    }
+
+    public Button getBtnLimpiar() {
+        return btnLimpiar;
+    }
+
+    public void setBtnLimpiar(Button btnLimpiar) {
+        this.btnLimpiar = btnLimpiar;
+    }
+    
+    
 }

@@ -29,6 +29,7 @@ public class VistaPrincipalView {
         cajaVertical = new VBox(15);
         //Contenedor de pestañas
         seccionTabs = new TabPane();
+        seccionTabs.setPrefWidth(680);
         //Pestañas
         tabRegistro = new Tab("Registro");
         tabRegistro.setClosable(false);
