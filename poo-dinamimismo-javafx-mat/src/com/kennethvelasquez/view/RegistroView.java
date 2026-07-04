@@ -114,14 +114,14 @@ public class RegistroView {
         formulario.add(cbAprobado, 1, fila++);
 
         // Maestro
-        formulario.add(lblActivo, 0, fila);
-        formulario.add(rbActivo, 1, fila++);
-
         formulario.add(lblCurso, 0, fila);
         formulario.add(txtCurso, 1, fila++);
 
         formulario.add(lblGradoMaestro, 0, fila);
         formulario.add(txtGradoMaestro, 1, fila++);
+        
+        formulario.add(lblActivo, 0, fila);
+        formulario.add(rbActivo, 1, fila++);
 
         // Botones
         formulario.add(btnGuardar, 0, fila);

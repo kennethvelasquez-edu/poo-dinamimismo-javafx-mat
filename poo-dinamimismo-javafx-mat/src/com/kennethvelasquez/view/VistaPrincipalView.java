@@ -20,15 +20,25 @@ public class VistaPrincipalView {
     private Tab tabRegistro;
     private Tab tabResumen;
     private VBox cajaVertical;
+    private final String RUTA_ESTILOS = "/com/kennethvelasquez/styles/";
     
     public VistaPrincipalView(){
         construirVista();
     }
     public void construirVista(){
+        /*El problema con que no se ve el formulario es por el tamaño, con css voy arreglar lo visual
+            usare un archivo css para todo el contenido del panel
+        */
         instanciaPanel = new Pane();
+        //Como ya cree el objeto puedo agregar el css global del panel
+        instanciaPanel.getStylesheets().add(RUTA_ESTILOS + "VistaPrincipalStyle.css");
+        instanciaPanel.getStyleClass().add("panel-principal"); //agrego el nombre panel-principal al contenedor panel
+        
         cajaVertical = new VBox(15);
+        cajaVertical.getStyleClass().add("caja-vertical");
         //Contenedor de pestañas
         seccionTabs = new TabPane();
+        seccionTabs.getStyleClass().add("seccion-tabs");
         seccionTabs.setPrefWidth(680);
         //Pestañas
         tabRegistro = new Tab("Registro");
