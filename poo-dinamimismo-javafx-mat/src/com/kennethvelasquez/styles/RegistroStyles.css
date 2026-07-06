@@ -67,17 +67,17 @@
 }
 
 .check-box .box{
-    -fx-background-color: #ffffff; /* Fondo blanco */
-    -fx-border-color: transparent;     /* Borde gris claro */
+    -fx-background-color: #ffffff; 
+    -fx-border-color: transparent;    
     -fx-border-width: 0px;
-    -fx-border-radius: 5px;        /* Bordes sutilmente redondeados */
+    -fx-border-radius: 5px;        
     -fx-background-radius: 5px;
     -fx-focus-color: transparent !important;
     -fx-faint-focus-color: transparent !important;
 }
 .radio-button .radio{
-    -fx-background-color: #ffffff; /* Fondo blanco */
-    -fx-border-color: transparent;     /* Borde gris claro */
+    -fx-background-color: #ffffff; 
+    -fx-border-color: transparent;    
     -fx-focus-color: transparent !important;
     -fx-border-width: 0px;
     -fx-faint-focus-color: transparent !important;
@@ -115,7 +115,7 @@
 }
 
 .panel-registro .btn-guardar:hover{
-    -fx-effect: dropshadow(three-pass-box, #29ab62, 17, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, #29ab62, 17, 0, 0, 0);
 }
 
 .panel-registro .btn-limpiar:hover{
@@ -137,7 +137,8 @@
 
 /* La opción que está seleccionada*/
 .combo-box-popup .list-cell:selected {
-    -fx-background-color: #909090; /* Fondo rojo para la opción activa */
-    -fx-text-fill: #fff;        /* Texto blanco */
+    -fx-background-color: #909090;
+    -fx-text-fill: #fff;      
+    -fx-font-weight:bold;
     -fx-font-size:18px;
 }
