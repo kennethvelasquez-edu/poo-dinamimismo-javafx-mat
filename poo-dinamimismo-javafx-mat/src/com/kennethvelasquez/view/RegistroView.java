@@ -14,6 +14,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
+import javafx.scene.layout.Priority;
 
 /**
  *
@@ -27,6 +28,7 @@ public class RegistroView {
     private ComboBox<Persona> cmbTipoPersona;
     private VBox cajaVertical;
     private GridPane formulario;
+    private final String RUTA_ESTILOS = "/com/kennethvelasquez/styles/";
 
     //ATRIBUTOS DE PERSONA
     private Label lblNombres;
@@ -58,7 +60,9 @@ public class RegistroView {
 
     public void construirVista() {
         instanciaPanel = new Pane();
-        instanciaPanel.setPrefWidth(680);
+        instanciaPanel.getStylesheets().add(RUTA_ESTILOS + "RegistroStyles.css");
+        instanciaPanel.getStyleClass().add("panel-registro"); //agrego el nombre panel-principal al contenedor panel
+        
         cajaVertical = new VBox(10);
 
         lblTipoPersona = new Label("Seleccione el tipo de persona a registrar");
@@ -92,7 +96,10 @@ public class RegistroView {
 
         // Botones
         btnGuardar = new Button("Guardar");
+        btnGuardar.getStyleClass().add("btn-guardar");
+        
         btnLimpiar = new Button("Limpiar");
+        btnLimpiar.getStyleClass().add("btn-limpiar");
 
         int fila = 0;
 
