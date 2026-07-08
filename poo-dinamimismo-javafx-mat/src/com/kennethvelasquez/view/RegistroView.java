@@ -60,8 +60,6 @@ public class RegistroView {
 
     public void construirVista() {
         instanciaPanel = new Pane();
-        instanciaPanel.getStylesheets().add(RUTA_ESTILOS + "RegistroStyles.css");
-        instanciaPanel.getStyleClass().add("panel-registro"); //agrego el nombre panel-principal al contenedor panel
         
         cajaVertical = new VBox(10);
 
@@ -137,6 +135,8 @@ public class RegistroView {
         cajaVertical.getChildren().addAll(lblTipoPersona, cmbTipoPersona, formulario);
         instanciaPanel.getChildren().add(cajaVertical);
 
+        instanciaPanel.getStylesheets().add(RUTA_ESTILOS + "RegistroStyles.css");
+        instanciaPanel.getStyleClass().add("panel-registro"); //agrego el nombre panel-principal al contenedor panel
     }
 
     public ComboBox<Persona> getCmbTipoPersona() {

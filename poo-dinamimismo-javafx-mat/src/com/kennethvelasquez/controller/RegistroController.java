@@ -4,6 +4,7 @@
  */
 package com.kennethvelasquez.controller;
 
+import com.kennethvelasquez.exceptions.ExcepcionesPersonalizadas;
 import java.util.ArrayList;
 import com.kennethvelasquez.model.Persona;
 import com.kennethvelasquez.model.Estudiante;
@@ -11,6 +12,10 @@ import com.kennethvelasquez.model.Maestro;
 import com.kennethvelasquez.view.RegistroView;
 import com.kennethvelasquez.view.ResumenView;
 import javafx.collections.FXCollections;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.TextField;
 import javax.swing.JOptionPane;
 
 public class RegistroController {
@@ -57,6 +62,7 @@ public class RegistroController {
         this.registroView.getBtnGuardar().setOnAction(
                 (evento) -> {
                     guardarPersona();
+                    limpiarCampos();
                 }
         );
 
@@ -81,25 +87,34 @@ public class RegistroController {
     }
 
     public void mostrarCampos() {
-        //Mostramos los campos de estudiante
-        this.registroView.getLblAprobado().setVisible(true);
-        this.registroView.getLblNumeroCarne().setVisible(true);
-        this.registroView.getLblGradoEstudiante().setVisible(true);
-        //TextField
-        this.registroView.getTxtNumeroCarne().setVisible(true);
-        this.registroView.getTxtGradoEstudiante().setVisible(true);
-        //RadioButton
-        this.registroView.getCbAprobado().setVisible(true);
-
-        //Mostramos los campos de maestros
-        this.registroView.getLblActivo().setVisible(true);
-        this.registroView.getLblCurso().setVisible(true);
-        this.registroView.getLblGradoMaestro().setVisible(true);
-        //TextField
-        this.registroView.getTxtCurso().setVisible(true);
-        this.registroView.getTxtGradoMaestro().setVisible(true);
-        //RadioButton
-        this.registroView.getRbActivo().setVisible(true);
+//        //Mostramos los campos de estudiante
+//        this.registroView.getLblAprobado().setVisible(true);
+//        this.registroView.getLblNumeroCarne().setVisible(true);
+//        this.registroView.getLblGradoEstudiante().setVisible(true);
+//        //TextField
+//        this.registroView.getTxtNumeroCarne().setVisible(true);
+//        this.registroView.getTxtGradoEstudiante().setVisible(true);
+//        //RadioButton
+//        this.registroView.getCbAprobado().setVisible(true);
+//
+//        //Mostramos los campos de maestros
+//        this.registroView.getLblActivo().setVisible(true);
+//        this.registroView.getLblCurso().setVisible(true);
+//        this.registroView.getLblGradoMaestro().setVisible(true);
+//        //TextField
+//        this.registroView.getTxtCurso().setVisible(true);
+//        this.registroView.getTxtGradoMaestro().setVisible(true);
+//        //RadioButton
+//        this.registroView.getRbActivo().setVisible(true);
+ //Cambiar Visibilidad Campo Estudiante
+        boolean seleccion = true;
+        
+        cambiarVisibilidadCampo(this.registroView.getLblGradoEstudiante(), this.registroView.getTxtGradoEstudiante(), seleccion);
+        cambiarVisibilidadCampo(this.registroView.getLblNumeroCarne(), this.registroView.getTxtNumeroCarne(),seleccion);
+        
+        //Cambiar Visibilidad Campo Maestro
+        cambiarVisibilidadCampo(this.registroView.getLblGradoMaestro(), this.registroView.getTxtGradoMaestro(),seleccion);
+        cambiarVisibilidadCampo(this.registroView.getLblCurso(), this.registroView.getTxtCurso(), seleccion);
     }
 
     public void guardarPersona() {
@@ -109,15 +124,24 @@ public class RegistroController {
         }
 
         if (this.registroView.getCmbTipoPersona().getValue() instanceof Estudiante) {
-            Estudiante nuevoEstudiante = new Estudiante();
-            nuevoEstudiante.setNombres(this.registroView.getTxtNombres().getText());
-            nuevoEstudiante.setApellidos(this.registroView.getTxtApellidos().getText());
-            nuevoEstudiante.setAprobado(this.registroView.getCbAprobado().isSelected());
+            try {
+                
+                Estudiante nuevoEstudiante = new Estudiante();
+                nuevoEstudiante.setNombres(this.registroView.getTxtNombres().getText());
+                nuevoEstudiante.setApellidos(this.registroView.getTxtApellidos().getText());
+                nuevoEstudiante.setAprobado(this.registroView.getCbAprobado().isSelected());
+                nuevoEstudiante.setGrado(this.registroView.getTxtGradoEstudiante().getText());
 
-            nuevoEstudiante.setNumeroCarne(Integer.parseInt(this.registroView.getTxtNumeroCarne().getText()));
-            nuevoEstudiante.setGrado(this.registroView.getTxtGradoEstudiante().getText());
-
-            listaRegistroPersonas.add(nuevoEstudiante);
+                listaRegistroPersonas.add(nuevoEstudiante);
+                
+                new ExcepcionesPersonalizadas().validarNumeroEntero( 
+                        this.registroView.getTxtNumeroCarne().getText()
+                );
+                
+            } catch (ExcepcionesPersonalizadas miExcepcion) {
+               JOptionPane.showMessageDialog(null, miExcepcion . getMessage());
+               miExcepcion.printStackTrace();
+            }
             /* Linea del error logico en el registro
                es lo que mencionaba, que cada que guardaba tenia que instanciar la clase
              */
@@ -133,6 +157,7 @@ public class RegistroController {
 
             listaRegistroPersonas.add(nuevoMaestro);
         }
+        JOptionPane.showMessageDialog(null, "SE HA GUARDADO EL REGISTRO CON EXITO");
         //Cada que agrego a la lista, independientemente del objeto actualizare la lista en el resument
         new ResumenController(ResumenView.getInstanciaResumenView()).cargarDatos();
 
@@ -143,51 +168,38 @@ public class RegistroController {
             return;
         }
         String claseSeleccionada = objetoPersonaSeleccionado.toString();
-        if (claseSeleccionada.equals("Estudiante")) {
-            //Label
-            this.registroView.getLblActivo().setVisible(false);
-            this.registroView.getLblCurso().setVisible(false);
-            this.registroView.getLblGradoMaestro().setVisible(false);
-            //TextField
-            this.registroView.getTxtCurso().setVisible(false);
-            this.registroView.getTxtGradoMaestro().setVisible(false);
-            //RadioButton
-            this.registroView.getRbActivo().setVisible(false);
-
-            //Mostramos los campos de estudiante
-            this.registroView.getLblAprobado().setVisible(true);
-            this.registroView.getLblNumeroCarne().setVisible(true);
-            this.registroView.getLblGradoEstudiante().setVisible(true);
-            //TextField
-            this.registroView.getTxtNumeroCarne().setVisible(true);
-            this.registroView.getTxtGradoEstudiante().setVisible(true);
-            //RadioButton
-            this.registroView.getCbAprobado().setVisible(true);
-            
-        } else {
-
-            this.registroView.getLblAprobado().setVisible(false);
-            this.registroView.getLblNumeroCarne().setVisible(false);
-            this.registroView.getLblGradoEstudiante().setVisible(false);
-            //TextField
-            this.registroView.getTxtNumeroCarne().setVisible(false);
-            this.registroView.getTxtGradoEstudiante().setVisible(false);
-            //RadioButton
-            this.registroView.getCbAprobado().setVisible(false);
-
-            //Mostramos los campos de maestros
-            this.registroView.getLblActivo().setVisible(true);
-            this.registroView.getLblCurso().setVisible(true);
-            this.registroView.getLblGradoMaestro().setVisible(true);
-            //TextField
-            this.registroView.getTxtCurso().setVisible(true);
-            this.registroView.getTxtGradoMaestro().setVisible(true);
-            //RadioButton
-            this.registroView.getRbActivo().setVisible(true);
-        }
+        
+        boolean seleccion = claseSeleccionada.equals("Estudiante");
+        
+        //Cambiar Visibilidad Campo Estudiante
+        cambiarVisibilidadCampo(this.registroView.getLblGradoEstudiante(), 
+                                this.registroView.getTxtGradoEstudiante(),
+                                seleccion);
+        cambiarVisibilidadCampo(this.registroView.getLblNumeroCarne(),
+                                this.registroView.getTxtNumeroCarne(),
+                                seleccion);
+        
+        //Cambiar Visibilidad Campo Maestro
+        cambiarVisibilidadCampo(this.registroView.getLblGradoMaestro(), this.registroView.getTxtGradoMaestro(), !seleccion);
+        cambiarVisibilidadCampo(this.registroView.getLblCurso(), this.registroView.getTxtCurso(), !seleccion);
+    }
+    
+    public void cambiarVisibilidadCampo(Label etiqueta, TextField campoTexto, boolean visible){
+        etiqueta.setVisible(visible);
+        etiqueta.setManaged(visible);
+        
+        campoTexto.setVisible(visible);
+        campoTexto.setManaged(visible);
+    }
+    
+    public void cambiarVisibilidadCampo(Label etiqueta, CheckBox cajaSeleccion, boolean visible){
 
     }
+    
+    public void cambiarVisibilidadCampo(Label etiqueta, RadioButton botonSeleccion, boolean visible){
 
+    }
+    
     //Como el atributo es static, el metodo tambien debe serlo
     public static ArrayList<Persona> getListaRegistroPersonas() {
         return listaRegistroPersonas;

@@ -11,7 +11,9 @@ import java.util.ArrayList;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.scene.control.SelectionModel;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javax.swing.JOptionPane;
 
 public class ResumenController {
     private final ResumenView resumenView;
@@ -49,7 +51,26 @@ public class ResumenController {
     }
    
     public void construirAcciones(){
+        this.resumenView.getBtnVerInformacion().setOnAction(
+            (evento) ->{
+                verInformacion();
+            }
+        );
+    }
+    
+    public void verInformacion(){
+        Persona personaSeleccionada = this.resumenView.getTblPersonas().getSelectionModel().getSelectedItem();
         
+        SelectionModel modeloTabla = this.resumenView.getTblPersonas().getSelectionModel();
+        Persona objetoSeleccionado = (Persona) modeloTabla.getSelectedItem();
+        
+        if( personaSeleccionada == null){
+            JOptionPane.showMessageDialog(null, "NO HA SELECCIONADO REGISTROS");
+        }else{
+            JOptionPane.showMessageDialog(null, personaSeleccionada.presentacionPersona());
+            JOptionPane.showMessageDialog(null, objetoSeleccionado.presentacionPersona());
+        }
+            
     }
     
 }

@@ -8,6 +8,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.Pane;
 import com.kennethvelasquez.model.Persona;
+import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 
 public class ResumenView {
@@ -18,6 +19,7 @@ public class ResumenView {
     private TableColumn <Persona, String> colApellidos;
     private VBox cajaVertical;
     private final String RUTA_ESTILOS = "/com/kennethvelasquez/styles/";
+    private Button btnVerInformacion;
     
     //CONSTRUCTORES
     public ResumenView(){
@@ -32,6 +34,9 @@ public class ResumenView {
         cajaVertical =  new VBox();
         cajaVertical.setPrefWidth(680);
         
+        btnVerInformacion = new Button("VER INFORMACION");
+        btnVerInformacion.getStyleClass().add("btn-ver-informacion");
+        
         tblPersonas = new TableView<>();
         colNombres = new TableColumn<>("Nombres");
         colNombres.setMinWidth(328);
@@ -41,11 +46,19 @@ public class ResumenView {
         tblPersonas.getColumns().add(colNombres);
         tblPersonas.getColumns().add(colApellidos);
         
-        cajaVertical.getChildren().add(tblPersonas);
+        cajaVertical.getChildren().addAll(btnVerInformacion, tblPersonas);
          
         instanciaPanel.getChildren().add(cajaVertical);
     }
+    
+    public Button getBtnVerInformacion (){
+        return btnVerInformacion;
+    }
 
+    public void setBtnVerInformacion ( Button btnVerInformacion){
+        this.btnVerInformacion = btnVerInformacion;
+    }
+    
     public static ResumenView getInstanciaResumenView() {
         if( instanciaResumenView == null)
             instanciaResumenView = new ResumenView();
