@@ -31,7 +31,7 @@ public class ResumenView {
         instanciaPanel.getStylesheets().add(RUTA_ESTILOS + "ResumenStyle.css");
         instanciaPanel.getStyleClass().add("panel-resumen");
         
-        cajaVertical =  new VBox();
+        cajaVertical =  new VBox(10);
         cajaVertical.setPrefWidth(680);
         
         btnVerInformacion = new Button("VER INFORMACION");

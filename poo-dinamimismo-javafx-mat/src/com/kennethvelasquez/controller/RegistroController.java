@@ -111,10 +111,18 @@ public class RegistroController {
         
         cambiarVisibilidadCampo(this.registroView.getLblGradoEstudiante(), this.registroView.getTxtGradoEstudiante(), seleccion);
         cambiarVisibilidadCampo(this.registroView.getLblNumeroCarne(), this.registroView.getTxtNumeroCarne(),seleccion);
+        //Agrego ahora el campo de aprobado
+        cambiarVisibilidadCampo(this.registroView.getLblAprobado(), 
+                                this.registroView.getCbAprobado(), 
+                                seleccion);
         
         //Cambiar Visibilidad Campo Maestro
         cambiarVisibilidadCampo(this.registroView.getLblGradoMaestro(), this.registroView.getTxtGradoMaestro(),seleccion);
         cambiarVisibilidadCampo(this.registroView.getLblCurso(), this.registroView.getTxtCurso(), seleccion);
+        //Agrego ahora el campo de activo
+        cambiarVisibilidadCampo(this.registroView.getLblActivo(), 
+                                this.registroView.getRbActivo(), 
+                                !seleccion);
     }
 
     public void guardarPersona() {
@@ -141,6 +149,7 @@ public class RegistroController {
 
                 listaRegistroPersonas.add(nuevoEstudiante);
                 
+                JOptionPane.showMessageDialog(null, "SE HA GUARDADO EL ESTUDIANTE CON EXITO");
                 
             } catch (ExcepcionesPersonalizadas miExcepcion) {
                JOptionPane.showMessageDialog(null, miExcepcion . getMessage());
@@ -151,20 +160,34 @@ public class RegistroController {
              */
             //new ResumenController(ResumenView.getInstanciaResumenView()).cargarDatos();
         } else {
-            Maestro nuevoMaestro = new Maestro();
-            nuevoMaestro.setNombres(this.registroView.getTxtNombres().getText());
-            nuevoMaestro.setApellidos(this.registroView.getTxtApellidos().getText());
+            try {
+                ExcepcionesPersonalizadas objetoMisExcepciones = new ExcepcionesPersonalizadas();
+                
+                Maestro nuevoMaestro = new Maestro();
+                
+                //Nombres y apellidos
+                objetoMisExcepciones.validarLongitudTexto( this.registroView.getTxtNombres().getText(), 50);
+                objetoMisExcepciones.validarLongitudTexto( this.registroView.getTxtApellidos().getText(), 50);
+                //Curso
+                objetoMisExcepciones.validarLongitudTexto( this.registroView.getTxtCurso().getText(), 30);
+                
+                nuevoMaestro.setNombres(this.registroView.getTxtNombres().getText());
+                nuevoMaestro.setApellidos(this.registroView.getTxtApellidos().getText());
 
-            nuevoMaestro.setActivo(this.registroView.getRbActivo().isSelected());
-            nuevoMaestro.setGrado(this.registroView.getTxtGradoMaestro().getText());
-            nuevoMaestro.setCurso(this.registroView.getTxtCurso().getText());
+                nuevoMaestro.setActivo(this.registroView.getRbActivo().isSelected());
+                nuevoMaestro.setGrado(this.registroView.getTxtGradoMaestro().getText());
+                nuevoMaestro.setCurso(this.registroView.getTxtCurso().getText());
 
-            listaRegistroPersonas.add(nuevoMaestro);
+                listaRegistroPersonas.add(nuevoMaestro);
+                
+                JOptionPane.showMessageDialog(null, "SE HA GUARDADO EL MAESTRO CON EXITO");
+            } catch (ExcepcionesPersonalizadas miExcepcion) {
+               JOptionPane.showMessageDialog(null, miExcepcion . getMessage());
+               miExcepcion.printStackTrace();
+            }
         }
-        JOptionPane.showMessageDialog(null, "SE HA GUARDADO EL REGISTRO CON EXITO");
         //Cada que agrego a la lista, independientemente del objeto actualizare la lista en el resument
         new ResumenController(ResumenView.getInstanciaResumenView()).cargarDatos();
-
     }
 
     public void validarCampos(Persona objetoPersonaSeleccionado) {
@@ -182,12 +205,30 @@ public class RegistroController {
         cambiarVisibilidadCampo(this.registroView.getLblNumeroCarne(),
                                 this.registroView.getTxtNumeroCarne(),
                                 seleccion);
+        //Agrego ahora el campo de aprobado
+        cambiarVisibilidadCampo(this.registroView.getLblAprobado(), 
+                                this.registroView.getCbAprobado(), 
+                                seleccion);
         
         //Cambiar Visibilidad Campo Maestro
-        cambiarVisibilidadCampo(this.registroView.getLblGradoMaestro(), this.registroView.getTxtGradoMaestro(), !seleccion);
-        cambiarVisibilidadCampo(this.registroView.getLblCurso(), this.registroView.getTxtCurso(), !seleccion);
+        cambiarVisibilidadCampo(this.registroView.getLblGradoMaestro(), 
+                                this.registroView.getTxtGradoMaestro(), 
+                                !seleccion);
+        cambiarVisibilidadCampo(this.registroView.getLblCurso(), 
+                                this.registroView.getTxtCurso(), 
+                                !seleccion);
+        //Agrego ahora el campo de activo
+        cambiarVisibilidadCampo(this.registroView.getLblActivo(), 
+                                this.registroView.getRbActivo(), 
+                                !seleccion);
     }
     
+    /**
+     * Metodo que permite controlar si se visualiza o no, el siguiente grupo de campos
+     * @param etiqueta Etiqueta que nombra al campo
+     * @param campoTexto Campo de tipo TextField referido por la etiqueta
+     * @param visible Valor true para visualizarse y false para ocultarse
+     */
     public void cambiarVisibilidadCampo(Label etiqueta, TextField campoTexto, boolean visible){
         etiqueta.setVisible(visible);
         etiqueta.setManaged(visible);
@@ -196,12 +237,32 @@ public class RegistroController {
         campoTexto.setManaged(visible);
     }
     
+    /**
+    * Metodo que permite controlar si se visualiza o no, el siguiente grupo de campos
+    * @param etiqueta Etiqueta que nombra al campo
+    * @param cajaSeleccion Campo de tipo CheckBox referido por la etiqueta
+    * @param visible Valor true para visualizarse y false para ocultarse
+    */ 
     public void cambiarVisibilidadCampo(Label etiqueta, CheckBox cajaSeleccion, boolean visible){
-
+        etiqueta.setVisible(visible);
+        etiqueta.setManaged(visible);
+        
+        cajaSeleccion.setVisible(visible);
+        cajaSeleccion.setManaged(visible);
     }
     
+    /**
+     * Metodo que permite controlar si se visualiza o no, el siguiente grupo de campos
+     * @param etiqueta Etiqueta que nombra al campo
+     * @param botonSeleccion Campo de tipo RadioButton referido por la etiqueta
+     * @param visible Valor true para visualizarse y false para ocultarse
+     */
     public void cambiarVisibilidadCampo(Label etiqueta, RadioButton botonSeleccion, boolean visible){
-
+        etiqueta.setVisible(visible);
+        etiqueta.setManaged(visible);
+        
+        botonSeleccion.setVisible(visible);
+        botonSeleccion.setManaged(visible);
     }
     
     //Como el atributo es static, el metodo tambien debe serlo
