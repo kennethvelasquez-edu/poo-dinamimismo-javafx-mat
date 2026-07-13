@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package com.kennethvelasquez.controller;
 
 import com.kennethvelasquez.exceptions.ExcepcionesPersonalizadas;
@@ -122,7 +119,7 @@ public class RegistroController {
         //Agrego ahora el campo de activo
         cambiarVisibilidadCampo(this.registroView.getLblActivo(), 
                                 this.registroView.getRbActivo(), 
-                                !seleccion);
+                                seleccion);
     }
 
     public void guardarPersona() {
@@ -141,7 +138,7 @@ public class RegistroController {
                 //Nombres y apellidos
                 objetoMisExcepciones.validarLongitudTexto( this.registroView.getTxtNombres().getText(), 10);
                 objetoMisExcepciones.validarLongitudTexto( this.registroView.getTxtApellidos().getText(), 11);
-                
+
                 nuevoEstudiante.setNombres(this.registroView.getTxtNombres().getText());
                 nuevoEstudiante.setApellidos(this.registroView.getTxtApellidos().getText());
                 nuevoEstudiante.setAprobado(this.registroView.getCbAprobado().isSelected());
@@ -229,6 +226,7 @@ public class RegistroController {
      * @param campoTexto Campo de tipo TextField referido por la etiqueta
      * @param visible Valor true para visualizarse y false para ocultarse
      */
+
     public void cambiarVisibilidadCampo(Label etiqueta, TextField campoTexto, boolean visible){
         etiqueta.setVisible(visible);
         etiqueta.setManaged(visible);
@@ -236,7 +234,7 @@ public class RegistroController {
         campoTexto.setVisible(visible);
         campoTexto.setManaged(visible);
     }
-    
+
     /**
     * Metodo que permite controlar si se visualiza o no, el siguiente grupo de campos
     * @param etiqueta Etiqueta que nombra al campo
